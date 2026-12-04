@@ -4,10 +4,13 @@ import { objectIdSchema } from './common.validator';
 const productTypeEnum = z.enum([
   'book',
   'educational_accessory',
+  'perfume',
   'perfume_ator',
   'chocolate',
   'accessory',
   'gift_item',
+  'kids_item',
+  'food_item',
   'other',
 ]);
 

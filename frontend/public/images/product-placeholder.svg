@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="500" viewBox="0 0 400 500" fill="none">
+  <rect width="400" height="500" fill="#FAF9F6"/>
+  <rect x="24" y="24" width="352" height="452" rx="16" stroke="#E5E0D5" stroke-width="1.5"/>
+  <path d="M200 185C180 185 162 194 150 205V295C162 285 180 278 200 278C220 278 238 285 250 295V205C238 194 220 185 200 185Z" stroke="#059669" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M200 185V278" stroke="#C4923E" stroke-width="2"/>
+  <circle cx="200" cy="158" r="7" stroke="#C4923E" stroke-width="2"/>
+  <text x="200" y="336" text-anchor="middle" fill="#6B655E" font-family="sans-serif" font-size="13" font-weight="600" letter-spacing="1.5">AL-MADINA</text>
+</svg>

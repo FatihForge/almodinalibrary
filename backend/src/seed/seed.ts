@@ -45,10 +45,17 @@ const CATEGORY_TREE: SeedCategoryInput[] = [
     ],
   },
   {
-    name: 'Perfume + Ator',
-    nameBn: 'পারফিউম ও আতর',
-    slug: 'perfume-ator',
+    name: 'Perfume',
+    nameBn: 'পারফিউম',
+    slug: 'perfume',
     sortOrder: 3,
+    children: [
+      { name: "Men's Collection", nameBn: 'মেনস কালেকশন', slug: 'perfume-mens', sortOrder: 1 },
+      { name: "Women's Collection", nameBn: 'উইমেনস কালেকশন', slug: 'perfume-womens', sortOrder: 2 },
+      { name: 'Ator', nameBn: 'আতর', slug: 'perfume-ator-sub', sortOrder: 3 },
+      { name: 'Oil Perfume', nameBn: 'অয়েল পারফিউম', slug: 'perfume-oil', sortOrder: 4 },
+      { name: 'Perfume Decant', nameBn: 'পারফিউম ডিক্যান্ট', slug: 'perfume-decant', sortOrder: 5 },
+    ],
   },
   {
     name: 'Chocolates',
@@ -64,6 +71,8 @@ const CATEGORY_TREE: SeedCategoryInput[] = [
     children: [
       { name: 'Tupi', nameBn: 'টুপি', slug: 'accessories-tupi', sortOrder: 1 },
       { name: 'Zainamaz', nameBn: 'জায়নামাজ', slug: 'accessories-zainamaz', sortOrder: 2 },
+      { name: 'Tasbih', nameBn: 'তাসবিহ', slug: 'accessories-tasbih', sortOrder: 3 },
+      { name: 'Miswak', nameBn: 'মিসওয়াক', slug: 'accessories-miswak', sortOrder: 4 },
     ],
   },
   {
@@ -75,6 +84,23 @@ const CATEGORY_TREE: SeedCategoryInput[] = [
       { name: 'Wallmate', nameBn: 'ওয়ালমেট', slug: 'gifts-wallmate', sortOrder: 1 },
       { name: 'Gadget', nameBn: 'গ্যাজেট', slug: 'gifts-gadget', sortOrder: 2 },
       { name: 'Calligraphy', nameBn: 'ক্যালিগ্রাফি', slug: 'gifts-calligraphy', sortOrder: 3 },
+    ],
+  },
+  {
+    name: 'Kids Item',
+    nameBn: 'কিডস আইটেম',
+    slug: 'kids-item',
+    sortOrder: 7,
+  },
+  {
+    name: 'Food Item',
+    nameBn: 'ফুড আইটেম',
+    slug: 'food-item',
+    sortOrder: 8,
+    children: [
+      { name: 'Honey', nameBn: 'খাঁটি মধু', slug: 'food-honey', sortOrder: 1 },
+      { name: 'Dates', nameBn: 'খেজুর', slug: 'food-dates', sortOrder: 2 },
+      { name: 'Dry Fruits', nameBn: 'ড্রাই ফ্রুটস', slug: 'food-dry-fruits', sortOrder: 3 },
     ],
   },
 ];
@@ -104,6 +130,17 @@ const seedCategoryNode = async (
 
 const runSeed = async (): Promise<void> => {
   await connectDB();
+
+  // Migrate legacy 'perfume-ator' root category to 'perfume' if present
+  const oldPerfume = await Category.findOne({ slug: 'perfume-ator' });
+  const newPerfume = await Category.findOne({ slug: 'perfume' });
+  if (oldPerfume && !newPerfume) {
+    oldPerfume.name = 'Perfume';
+    oldPerfume.nameBn = 'পারফিউম';
+    oldPerfume.slug = 'perfume';
+    await oldPerfume.save();
+    console.log('Migrated perfume-ator -> perfume');
+  }
 
   const adminPhone = normalizeBdPhone(env.ADMIN_PHONE);
   const existingAdmin = await User.findOne({

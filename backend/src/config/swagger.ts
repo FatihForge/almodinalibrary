@@ -106,10 +106,13 @@ export const swaggerSpec = {
             enum: [
               'book',
               'educational_accessory',
+              'perfume',
               'perfume_ator',
               'chocolate',
               'accessory',
               'gift_item',
+              'kids_item',
+              'food_item',
               'other',
             ],
             example: 'book',

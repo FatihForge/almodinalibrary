@@ -3,10 +3,13 @@ import mongoose, { Document, Model, Schema, Types } from 'mongoose';
 export type ProductType =
   | 'book'
   | 'educational_accessory'
+  | 'perfume'
   | 'perfume_ator'
   | 'chocolate'
   | 'accessory'
   | 'gift_item'
+  | 'kids_item'
+  | 'food_item'
   | 'other';
 
 export interface IBookDetails {
@@ -101,10 +104,13 @@ const productSchema = new Schema<IProduct>(
       enum: [
         'book',
         'educational_accessory',
+        'perfume',
         'perfume_ator',
         'chocolate',
         'accessory',
         'gift_item',
+        'kids_item',
+        'food_item',
         'other',
       ],
       default: 'other',
